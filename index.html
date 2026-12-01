@@ -42,6 +42,13 @@
     -webkit-mask-image:radial-gradient(ellipse 58% 62% at 50% 46%,#000 45%,transparent 78%);mask-image:radial-gradient(ellipse 58% 62% at 50% 46%,#000 45%,transparent 78%);
     opacity:.62;overflow:hidden;transition:transform .2s linear}
   .stage .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.25) brightness(.95);mix-blend-mode:multiply}
+  .stage .portrait.is-video{background:radial-gradient(ellipse at 50% 40%,#0b2a3c,#040a0f 75%);opacity:.5;width:min(560px,92vw);top:56%}
+  @media (min-width:961px){
+    .stage .portrait.is-video{left:72%;width:min(600px,44vw);opacity:.95}
+    .stage .glow{left:68%}
+  }
+  .stage .portrait video{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;filter:contrast(1.08) saturate(1.05) brightness(1.02)}
+  .stage .portrait .tint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 38%,transparent 35%,rgba(56,189,248,.55) 100%);mix-blend-mode:soft-light}
   .stage .portrait .mono-mark{font-weight:900;font-size:clamp(120px,22vw,260px);letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(125,211,252,.25)}
   .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,#123a52,#071a26 55%,#02060a);box-shadow:inset -10px -16px 30px rgba(0,0,0,.8),0 0 40px rgba(56,189,248,.15)}
   .orb.o1{width:110px;height:110px;right:9%;top:16%;animation:float 9s ease-in-out infinite}
@@ -278,8 +285,9 @@
 <!-- ============ BACKGROUND STAGE ============ -->
 <div class="stage" aria-hidden="true">
   <div class="glow"></div>
-  <div class="portrait" id="portrait">
-    <img src="assets/me.jpg" alt="">
+  <div class="portrait is-video" id="portrait">
+    <video id="avatar" src="assets/video/avatar.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+    <div class="tint"></div>
   </div>
   <div class="orb o1"></div><div class="orb o2"></div><div class="cube"></div>
   <div class="vignette"></div>
@@ -618,6 +626,11 @@ clock(); setInterval(clock, 15000);
 $('#yr').textContent = new Date().getFullYear();
 
 /* nav */
+/* avatar video: hold still for reduced-motion users; retry play if autoplay was blocked */
+const avatar = $('#avatar');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { avatar.removeAttribute('autoplay'); avatar.pause(); }
+else { avatar.play().catch(()=> addEventListener('pointerdown', ()=> avatar.play().catch(()=>{}), { once:true })); }
+
 const nav = $('#nav'), portrait = $('#portrait');
 addEventListener('scroll', ()=>{
   nav.classList.toggle('scrolled', scrollY > 20);
@@ -683,7 +696,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Intro timeline
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('.stage .portrait img', { scale: 1.25, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
+    tl.from('.stage .portrait video', { scale: 1.2, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
       .from('.stage .glow', { scale: .6, opacity: 0, duration: 2.2, ease: 'power2.out' }, 0)
       .from('.nav', { y: -40, opacity: 0, duration: 1.1 }, .2)
       .from('.avail', { y: 24, opacity: 0, duration: .9 }, .35)
