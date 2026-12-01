@@ -274,6 +274,23 @@
   html.motion-on .pill,html.motion-on .pcard,html.motion-on .why{transition:border-color .3s,color .2s,background .3s}
   .pcard,.why{transform-style:preserve-3d;will-change:transform}
   .split .c{display:inline-block;will-change:transform}
+
+  /* intro loader */
+  #loader{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:var(--pad);animation:ldOut .6s 6s forwards}
+  #loader .ld-name{overflow:hidden;font-weight:900;font-size:clamp(52px,13vw,190px);letter-spacing:-.06em;line-height:.95;padding-bottom:.04em}
+  #loader .ld-name b{display:inline-block;font-weight:900}
+  #loader .ld-name b span{color:var(--orange)}
+  #loader .ld-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  #loader .ld-num{font-weight:900;font-size:clamp(44px,8vw,104px);letter-spacing:-.04em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
+  #loader .ld-bar{height:2px;background:var(--line)}
+  #loader .ld-bar i{display:block;height:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px var(--orange)}
+  @keyframes ldOut{to{opacity:0;visibility:hidden}}
+
+  /* rotating job title */
+  .roles{display:inline-flex;overflow:hidden;vertical-align:bottom;height:1.6em;align-items:center}
+  .roles .role{display:inline-block;white-space:nowrap}
+  .roles + .caret{display:inline-block;width:2px;height:1.1em;margin-left:6px;vertical-align:-2px;background:var(--orange);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal,.hero h1 .ch,.hero-copy p{opacity:1;transform:none;filter:none}
@@ -281,6 +298,12 @@
 </style>
 </head>
 <body>
+<!-- ============ INTRO LOADER ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-name"><b>Vishnupriya<span>.</span></b></div>
+  <div class="ld-row"><span>Full-stack developer &amp; web designer · Portfolio 2026</span><span class="ld-num" id="ldNum">0</span></div>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+</div>
 
 <!-- ============ BACKGROUND STAGE ============ -->
 <div class="stage" aria-hidden="true">
@@ -322,7 +345,7 @@
 <section class="hero" id="hero">
   <div class="wrap">
     <span class="avail"><span class="live"></span><b>Available for work</b> · UAE · <span id="clock">--:--</span></span>
-    <p class="eyebrow" style="margin-top:28px">Full-stack developer &amp; web designer</p>
+    <p class="eyebrow" style="margin-top:28px"><span class="roles"><span class="role" id="role">Full-stack developer</span></span><span class="caret"></span></p>
     <h1>
       <span class="hey outline">Hey, I'm</span>
       <span class="name" id="heroName" aria-label="Vishnupriya."></span>
@@ -667,6 +690,35 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- intro loader (Motion): counts to 100 while the avatar video buffers, then wipes away ----- */
+  let introGo = false; const introWaiters = [];
+  const startIntro = () => { if (introGo) return; introGo = true; introWaiters.forEach(f => f()); };
+  const onIntro = f => introGo ? f() : introWaiters.push(f);
+  const loader = document.getElementById('loader');
+  if (reduce || !window.Motion) { loader.remove(); startIntro(); }
+  else {
+    const { animate } = Motion;
+    const num = document.getElementById('ldNum'), bar = document.getElementById('ldBar');
+    const vid = document.getElementById('avatar');
+    const videoReady = new Promise(r => {
+      if (vid.readyState >= 3) return r();
+      vid.addEventListener('canplay', r, { once: true }); vid.addEventListener('error', r, { once: true });
+      setTimeout(r, 2600);
+    });
+    animate('#loader .ld-name b', { y: ['110%', '0%'] }, { duration: .9, ease: [.22, 1, .36, 1] });
+    const wait = s => new Promise(r => setTimeout(r, s * 1000));
+    // finish via timers: Motion 11's promise on value animations doesn't always resolve
+    const count = (from, to, duration) => { animate(from, to, { duration, ease: [.65, 0, .35, 1], onUpdate: v => {
+      num.textContent = Math.round(v); bar.style.transform = `scaleX(${v / 100})`; } }); return wait(duration); };
+    count(0, 86, 1.3).then(() => videoReady).then(() => count(86, 100, .35)).then(() => {
+      startIntro();
+      animate('#loader .ld-name b, #loader .ld-row', { y: ['0%', '-120%'], opacity: [1, 0] }, { duration: .5, ease: [.76, 0, .24, 1] });
+      animate(loader, { clipPath: ['inset(0% 0% 0% 0%)', 'inset(0% 0% 100% 0%)'] }, { duration: .9, delay: .25, ease: [.76, 0, .24, 1] });
+      return wait(1.2);
+    }).then(() => loader.remove());
+  }
+
   if (reduce) return;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -695,7 +747,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('hero').classList.add('go');
 
     // Intro timeline
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
+    onIntro(() => tl.play());
     tl.from('.stage .portrait video', { scale: 1.2, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
       .from('.stage .glow', { scale: .6, opacity: 0, duration: 2.2, ease: 'power2.out' }, 0)
       .from('.nav', { y: -40, opacity: 0, duration: 1.1 }, .2)
@@ -790,7 +843,32 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ================= Motion (Framer Motion for plain JS) ================= */
   if (window.Motion) {
-    const { animate, inView, stagger } = Motion;
+    const { animate, inView, stagger, scroll } = Motion;
+
+    // Rotating job title in the hero
+    const roleEl = document.getElementById('role');
+    const roles = ['Full-stack developer', 'Web designer', 'SEO specialist', 'SaaS builder'];
+    let ri = 0;
+    onIntro(() => setInterval(() => {
+      animate(roleEl, { y: ['0%', '-110%'], opacity: [1, 0] }, { duration: .35, ease: [.76, 0, .24, 1] });
+      setTimeout(() => {
+        ri = (ri + 1) % roles.length; roleEl.textContent = roles[ri];
+        animate(roleEl, { y: ['110%', '0%'], opacity: [0, 1] }, { type: 'spring', stiffness: 260, damping: 20 });
+      }, 380);
+    }, 2600));
+
+    // Scroll-linked: big headings drift sideways, project shots grow into place
+    if (scroll) {
+      $$('h2.big').forEach((h, i) => scroll(animate(h, { x: i % 2 ? [60, -30] : [-60, 30] }, { ease: 'linear' }),
+        { target: h, offset: ['start end', 'end start'] }));
+      $$('.pcard .shot').forEach(s => scroll(animate(s, { scale: [.88, 1] }, { ease: 'linear' }),
+        { target: s, offset: ['start end', 'center center'] }));
+    }
+
+    // Mobile menu: links spring in one by one
+    document.getElementById('burger').addEventListener('click', () => {
+      animate($$('#mnav a'), { opacity: [0, 1], y: [50, 0], rotate: [4, 0] }, { type: 'spring', stiffness: 220, damping: 18, delay: stagger(.06, { startDelay: .1 }) });
+    });
     document.documentElement.classList.add('motion-on');
     const springy = { type: 'spring', stiffness: 320, damping: 18 };
     const soft = { type: 'spring', stiffness: 160, damping: 20 };
