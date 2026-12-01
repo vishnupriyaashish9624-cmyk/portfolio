@@ -345,9 +345,8 @@
 <!-- ============ BACKGROUND STAGE ============ -->
 <div class="stage" aria-hidden="true">
   <div class="glow"></div>
-  <div class="portrait is-video" id="portrait">
-    <video id="avatar" src="assets/video/avatar.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
-    <div class="tint"></div>
+  <div class="portrait" id="portrait">
+    <img id="avatar" src="assets/me.jpg" alt="">
   </div>
   <div class="orb o1"></div><div class="orb o2"></div><div class="cube"></div>
   <div class="vignette"></div>
@@ -726,10 +725,6 @@ clock(); setInterval(clock, 15000);
 $('#yr').textContent = new Date().getFullYear();
 
 /* nav */
-/* avatar video: hold still for reduced-motion users; retry play if autoplay was blocked */
-const avatar = $('#avatar');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { avatar.removeAttribute('autoplay'); avatar.pause(); }
-else { avatar.play().catch(()=> addEventListener('pointerdown', ()=> avatar.play().catch(()=>{}), { once:true })); }
 
 const nav = $('#nav'), portrait = $('#portrait');
 addEventListener('scroll', ()=>{
@@ -768,7 +763,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ----- intro loader (Motion): counts to 100 while the avatar video buffers, then wipes away ----- */
+  /* ----- intro loader (Motion): counts to 100 while the photo loads, then wipes away ----- */
   let introGo = false; const introWaiters = [];
   const startIntro = () => { if (introGo) return; introGo = true; introWaiters.forEach(f => f()); };
   const onIntro = f => introGo ? f() : introWaiters.push(f);
@@ -779,8 +774,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const num = document.getElementById('ldNum'), bar = document.getElementById('ldBar');
     const vid = document.getElementById('avatar');
     const videoReady = new Promise(r => {
-      if (vid.readyState >= 3) return r();
-      vid.addEventListener('canplay', r, { once: true }); vid.addEventListener('error', r, { once: true });
+      if (vid.complete) return r();
+      vid.addEventListener('load', r, { once: true }); vid.addEventListener('error', r, { once: true });
       setTimeout(r, 2600);
     });
     animate('#loader .ld-name b', { y: ['110%', '0%'] }, { duration: .9, ease: [.22, 1, .36, 1] });
@@ -826,7 +821,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Intro timeline
     const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
     onIntro(() => tl.play());
-    tl.from('.stage .portrait video', { scale: 1.2, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
+    tl.from('.stage .portrait img', { scale: 1.2, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0)
       .from('.stage .glow', { scale: .6, opacity: 0, duration: 2.2, ease: 'power2.out' }, 0)
       .from('.nav', { y: -40, opacity: 0, duration: 1.1 }, .2)
       .from('.avail', { y: 24, opacity: 0, duration: .9 }, .35)
