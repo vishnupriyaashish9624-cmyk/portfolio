@@ -310,6 +310,7 @@
   html.motion-on .btn-o:hover,html.motion-on .pill:hover,html.motion-on .pcard:hover{transform:none}
   html.motion-on .pill,html.motion-on .pcard,html.motion-on .why{transition:border-color .3s,color .2s,background .3s}
   .pcard,.why{transform-style:preserve-3d;will-change:transform}
+  .split .w{display:inline-block;white-space:nowrap}
   .split .c{display:inline-block;will-change:transform}
 
   /* intro loader */
@@ -422,7 +423,7 @@
   <div class="wrap about-grid">
     <div class="reveal">
       <p class="eyebrow">About me</p>
-      <h2 class="big" style="margin-top:18px">I'm<br>Vishnupriya<span class="dot">.</span><span class="serif-big">Developer &amp;<br>Designer.</span></h2>
+      <h2 class="big" style="margin-top:18px">I'm<br><span style="white-space:nowrap">Vishnupriya<span class="dot">.</span></span><span class="serif-big">Developer &amp;<br>Designer.</span></h2>
       <div class="copy">
         <p>I'm a <em>full-stack developer</em> and <em>web designer</em>. I build SaaS dashboards, ERP modules and business websites — from the database up.</p>
         <p>I work across <em>code</em> and <em>growth</em>: React, Node.js and MySQL on one side; WordPress, keyword research and on-page SEO on the other.</p>
@@ -800,10 +801,14 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.dataset.split = 1; el.classList.add('split');
     const walk = node => [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) {
+        // letters sit inside a no-wrap word span, so lines only break between words
         const frag = document.createDocumentFragment();
-        [...n.textContent].forEach(ch => {
-          if (ch === ' ' || ch === '\n') { frag.appendChild(document.createTextNode(ch)); return; }
-          const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; frag.appendChild(s);
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          [...part].forEach(ch => { const s = document.createElement('span'); s.className = 'c'; s.textContent = ch; w.appendChild(s); });
+          frag.appendChild(w);
         });
         n.replaceWith(frag);
       } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
