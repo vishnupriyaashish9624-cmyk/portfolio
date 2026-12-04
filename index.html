@@ -107,6 +107,10 @@
   /* ---------- marquee ---------- */
   .trusted{padding:40px 0 80px}
   .trusted p{color:var(--muted);max-width:640px;margin-top:14px}
+  .brand-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .brand-links a,.brand-links span{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid var(--line-2);border-radius:999px;background:rgba(6,13,19,.6);backdrop-filter:blur(6px);font-size:14px;font-weight:600;color:var(--text);transition:border-color .2s,color .2s,transform .2s}
+  .brand-links a:hover{border-color:var(--orange);color:var(--orange-2);transform:translateY(-2px)}
+  .brand-links a::after{content:"\2197";color:var(--orange);font-weight:700}
   .marquee{margin-top:46px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
   .marquee .track{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite}
   .marquee span{font-size:clamp(34px,5vw,64px);font-weight:900;letter-spacing:-.03em;color:rgba(255,255,255,.18);white-space:nowrap;transition:color .3s}
@@ -435,7 +439,15 @@
 <section class="trusted" id="trusted">
   <div class="wrap reveal">
     <p class="eyebrow">Projects &amp; brands</p>
-    <p>Building platforms and websites for SaaS products, industrial suppliers and service businesses — including <em>OrbisAsset</em>, <em>Bituroll</em>, <em>Drum Bitumen</em>, <em>Nurkemia</em> and more.</p>
+    <p>Websites, stores and platforms for retail, education, industrial and service brands — with teams at <em>IP Technics</em> and <em>Nest Info Technology</em>, and for clients like <em>Promise Stores</em>, <em>Promise Gulf</em>, <em>Nest Gulf</em> and <em>JP Jacobs International University</em>.</p>
+    <div class="brand-links">
+      <a href="https://www.promisestores.com/" target="_blank" rel="noopener">Promise Stores</a>
+      <a href="https://www.promisegulf.com/" target="_blank" rel="noopener">Promise Gulf</a>
+      <a href="https://nestgulf.com/" target="_blank" rel="noopener">Nest Gulf</a>
+      <a href="https://jpjacobsinternationaluniversity.com/" target="_blank" rel="noopener">JP Jacobs International University</a>
+      <span>IP Technics</span>
+      <span>Nest Info Technology</span>
+    </div>
   </div>
   <div class="marquee"><div class="track" id="marquee"></div></div>
 </section>
@@ -675,7 +687,7 @@ const services = [
 const tech = ["React","React Native","Next.js","JavaScript","Node.js","Express","REST APIs","PostgreSQL","MySQL","HTML5","CSS3","Bootstrap","Git"];
 const grow = ["WordPress","Elementor","WPBakery","WooCommerce","Shopify","Figma","Adobe XD","Photoshop","Canva","SEO"];
 const ai = ["Claude","OpenAI Codex","Google Antigravity","Google Flow"];
-const brands = ["OrbisAsset","Bituroll","NexDoc","Drum Bitumen","Nurkemia","Klenplus","Roofing Co.","Real-estate"];
+const brands = ["Promise Stores","IP Technics","Promise Gulf","Nest Info Technology","Nest Gulf","JP Jacobs University","OrbisAsset","Bituroll","Drum Bitumen","Nurkemia","NexDoc","Klenplus"];
 
 /* ---------- render ---------- */
 const $ = s => document.querySelector(s);
