@@ -87,28 +87,17 @@
   /* hero story video (arrives at office -> codes -> smiles) */
   .hero{position:relative}
   .hero > .wrap{position:relative;z-index:1}
-  /* Framer-style floating video card (Motion springs + 3D tilt) */
-  .hero-media{position:absolute;right:max(24px,4vw);top:clamp(108px,15vh,150px);width:min(44vw,720px);z-index:0;perspective:1400px;pointer-events:none}
-  .hm-float{animation:hmFloat 7s ease-in-out infinite}
-  @keyframes hmFloat{50%{transform:translateY(-14px)}}
-  .hm-card{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;border:1px solid rgba(125,211,252,.28);background:#06121b;
-    box-shadow:0 50px 120px -40px rgba(56,189,248,.55),0 20px 50px -20px rgba(0,0,0,.8);transform-style:preserve-3d;will-change:transform}
-  .hm-card video{width:100%;height:100%;object-fit:cover;object-position:45% 45%;display:block;filter:saturate(.95) contrast(1.05) brightness(.92);opacity:0;transition:opacity 1s ease}
-  .hm-card video.on{opacity:1}
-  .hm-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(200deg,rgba(125,211,252,.12),transparent 35%,transparent 60%,rgba(4,10,15,.6))}
-  .hm-chip{position:absolute;left:16px;top:16px;z-index:2;display:flex;align-items:center;gap:8px;font:600 12px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;
-    padding:8px 12px;border-radius:999px;background:rgba(4,10,15,.6);border:1px solid var(--line-2);backdrop-filter:blur(8px);color:#dbe8ef}
-  .hm-chip i{width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444;animation:ldBlink 1.2s ease-in-out infinite}
-  .hm-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:2}
-  .hm-bar b{display:block;height:100%;background:var(--orange);box-shadow:0 0 10px var(--orange);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s linear}
+  .hero-bg{position:absolute;top:86px;right:0;width:min(72%,1280px);aspect-ratio:16/9;max-height:calc(100% - 86px);z-index:0;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 34%),linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%);mask-composite:intersect}
+  .hero-bg video{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:45% 40%;opacity:0;transition:opacity 1.2s ease;
+    filter:saturate(.9) contrast(1.05) brightness(.82)}
+  .hero-bg video.on{opacity:1}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,15,.55),transparent 30%),radial-gradient(ellipse at 70% 50%,transparent 40%,rgba(4,10,15,.5));mix-blend-mode:normal}
   .stage .portrait{display:none}
   @media (max-width:900px){
-    .hero-media{inset:0;width:auto;top:0;right:0;perspective:none;
-      -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%)}
-    .hm-float{animation:none;height:100%}
-    .hm-card{aspect-ratio:auto;height:100%;border-radius:0;border:0;box-shadow:none}
-    .hm-card video{object-position:42% 40%;filter:saturate(.9) brightness(.5)}
-    .hm-chip,.hm-bar{display:none}
+    .hero-bg{top:0;bottom:0;width:100%;aspect-ratio:auto;max-height:none;-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%);mask-image:linear-gradient(0deg,transparent 0%,#000 30%,#000 82%,transparent 100%)}
+    .hero-bg video{object-position:42% 40%;filter:saturate(.9) brightness(.5)}
   }
   .hero h1{margin:18px 0 34px}
   .hero h1 .hey{display:block;font-size:clamp(64px,11vw,160px);line-height:.85;letter-spacing:-.02em}
@@ -504,10 +493,7 @@
 <main id="top">
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
-  <div class="hero-media" aria-hidden="true"><div class="hm-float"><div class="hm-card" id="hmCard">
-    <video id="heroVid" src="assets/video/office.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video>
-    <span class="hm-chip"><i></i>A day at work</span><span class="hm-bar"><b id="hmBar"></b></span>
-  </div></div></div>
+  <div class="hero-bg" aria-hidden="true"><video id="heroVid" src="assets/video/office.mp4" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
   <div class="wrap">
     <span class="avail"><span class="live"></span><b>Available for work</b> · Dubai, UAE · <span id="clock">--:--</span></span>
     <p class="eyebrow" style="margin-top:28px"><span class="roles"><span class="role" id="role">Full Stack Developer</span></span><span class="caret"></span></p>
@@ -812,7 +798,6 @@ const heroVid = $('#heroVid');
 if (heroVid) {
   const showVid = () => heroVid.classList.add('on');
   heroVid.addEventListener('loadeddata', showVid, { once: true }); if (heroVid.readyState >= 2) showVid();
-  const hmBar = $('#hmBar'); heroVid.addEventListener('timeupdate', () => { if (heroVid.duration) hmBar.style.transform = `scaleX(${heroVid.currentTime / heroVid.duration})`; });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     heroVid.loop = false; heroVid.addEventListener('loadedmetadata', () => { heroVid.currentTime = Math.max(0, heroVid.duration - .3); }, { once: true });
   } else {
@@ -1007,7 +992,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     gsap.to('#stars', { y: () => -innerHeight * .25, ease: 'none', scrollTrigger: page });
 
     // Hero video sinks slower than the page (parallax)
-    gsap.to('.hero-media', { yPercent: 22, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-bg video', { yPercent: 10, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
     // Hero: name and "Hey, I'm" separate as you scroll (layered parallax)
     gsap.to('.hero h1 .hey', { xPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -1074,24 +1059,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* ================= Motion (Framer Motion for plain JS) ================= */
   if (window.Motion) {
     const { animate, inView, stagger, scroll } = Motion;
-
-    // Hero video card: Framer-style spring entrance and a 3D tilt that follows the mouse
-    const hmCard = document.getElementById('hmCard');
-    if (hmCard && !reduce && matchMedia('(min-width:901px)').matches) {
-      hmCard.style.opacity = 0;
-      onIntro(() => {
-        animate(hmCard, { opacity: [0, 1], clipPath: ['inset(32% 32% 32% 32% round 80px)', 'inset(0% 0% 0% 0% round 28px)'], filter: ['blur(18px)', 'blur(0px)'] },
-          { duration: 1.4, delay: .55, ease: [.16, 1, .3, 1] });
-        animate(hmCard, { scale: [.8, 1], rotateY: [-22, 0], rotateX: [10, 0], y: [80, 0] }, { type: 'spring', stiffness: 55, damping: 13, delay: .55 });
-      });
-      const heroEl = document.getElementById('hero'), tilt = { type: 'spring', stiffness: 110, damping: 16 };
-      heroEl.addEventListener('pointermove', e => {
-        const r = hmCard.getBoundingClientRect();
-        const x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-        animate(hmCard, { rotateY: x * 18, rotateX: -y * 14 }, tilt);
-      });
-      heroEl.addEventListener('pointerleave', () => animate(hmCard, { rotateY: 0, rotateX: 0 }, tilt));
-    }
 
     // Rotating job title in the hero
     const roleEl = document.getElementById('role');
