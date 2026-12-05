@@ -99,6 +99,8 @@
   .hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:30px;color:var(--muted);font-size:15px}
   .pcard h3.long{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1.1}
   .pcard .art b.long{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1}
+  .pcard .live-link{color:var(--orange-2);border-bottom:1px solid rgba(125,211,252,.35)}
+  .pcard .live-link:hover{color:var(--text);border-color:var(--text)}
   .hero-stats b{display:block;font-size:28px;font-weight:900;letter-spacing:-.03em;color:var(--text);line-height:1.1}
   .explore{margin-top:56px;display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;font-weight:600;color:var(--muted)}
   .explore span{display:inline-block;animation:bob 1.8s ease-in-out infinite;color:var(--orange)}
@@ -637,22 +639,30 @@ const EMAIL = "vishnupriyaashish9624@gmail.com";
 
 /* ---------- data ---------- */
 const projects = [
+  { t:"IP Technics", cat:"site", meta:"IT company website", img:"assets/projects/iptechnics.webp", tall:true, color:"#2a2f8f", url:"https://www.iptechnics.com/",
+    role:"Web design & development" },
+  { t:"Promise Gulf", cat:"site", meta:"IT company website", img:"assets/projects/promisegulf.webp", tall:true, color:"#0d3b66", url:"https://www.promisegulf.com/",
+    role:"Web design & development" },
+  { t:"Promise Stores", cat:"site", meta:"Online store", img:"assets/projects/promisestores.webp", tall:true, color:"#6b2a5c", url:"https://www.promisestores.com/",
+    role:"E-commerce development" },
+  { t:"Nest Gulf", cat:"site", meta:"IT company website", img:"assets/projects/nestgulf.webp", tall:true, color:"#14185a", url:"https://nestgulf.com/",
+    role:"Web design & development" },
+  { t:"Nest Info Technologies", cat:"site", meta:"Digital agency website", img:"assets/projects/nestinfotechnologies.webp", tall:true, color:"#0b2a6b", url:"https://nestinfotechnologies.com/",
+    role:"Web design & development" },
+  { t:"JP Jacobs International University", cat:"site", meta:"University website", img:"assets/projects/jpjacobs.webp", tall:true, color:"#1b2f5c", url:"https://jpjacobsinternationaluniversity.com/",
+    role:"Web design & development" },
+  { t:"Bituroll", cat:"site", meta:"Manufacturer website", year:"2025", img:"assets/projects/bituroll.jpg", tall:true, color:"#3a2a0a", url:"https://bituroll.com/",
+    role:"Web design & build", stack:"WordPress · Elementor · Forms" },
+  { t:"Drum Bitumen", cat:"seo", meta:"Website & SEO", year:"2025", img:"assets/projects/drumbitumen.jpg", tall:true, color:"#2a1f17", url:"https://drumbitumen.com/",
+    role:"Web build & SEO content", stack:"WordPress · On-page SEO" },
+  { t:"Nurkemia", cat:"seo", meta:"Corporate website & keywords", year:"2025", img:"assets/projects/nurchemia.jpg", tall:true, color:"#0f5c55", url:"https://nurkemia.com/",
+    role:"Web build & keyword research", stack:"WordPress · Keyword Planner" },
   { t:"OrbisAsset", cat:"app", meta:"Web app · Multi-tenant", year:"2026", img:"assets/orbis-asset.png", color:"#7a1530",
     role:"Full-stack development", stack:"React · Node.js · Express · MySQL" },
   { t:"NexDoc", cat:"app", meta:"Web app · Document archive", year:"2026", color:"#2f3b2c",
     role:"Design & full-stack", stack:"React · Vite · Node.js · SQL" },
   { t:"Klenplus", cat:"site", meta:"Business website", year:"2025", color:"#2c5bb6",
     role:"Web development", stack:"WordPress · PHP · CSS" },
-  { t:"Bituroll", cat:"site", meta:"Manufacturer website", year:"2025", img:"assets/projects/bituroll.jpg", tall:true, color:"#3a2a0a",
-    role:"Web design & build", stack:"WordPress · Elementor · Forms" },
-  { t:"Drum Bitumen", cat:"seo", meta:"Website & SEO", year:"2025", img:"assets/projects/drumbitumen.jpg", tall:true, color:"#2a1f17",
-    role:"Web build & SEO content", stack:"WordPress · On-page SEO" },
-  { t:"Nurkemia", cat:"seo", meta:"Corporate website & keywords", year:"2025", img:"assets/projects/nurchemia.jpg", tall:true, color:"#0f5c55",
-    role:"Web build & keyword research", stack:"WordPress · Keyword Planner" },
-  { t:"Promise Stores", cat:"site", meta:"Online store", color:"#6b2a5c",
-    role:"Web development" },
-  { t:"Promise Gulf, Nest Gulf, JP Jacobs University & Oxford Engineering University", cat:"site", meta:"Company & education websites", color:"#1d3b6e",
-    role:"WordPress build", stack:"WordPress" },
 ];
 const services = [
   { t:"Full stack web & mobile apps", d:"I build apps end to end with <em>Node.js</em>, Express.js, React, Next.js and React Native.", f:"Requirements, screens, API and database in one codebase.", tags:["Node.js","Express.js","React","Next.js","React Native"] },
@@ -665,7 +675,7 @@ const back = ["REST APIs","PostgreSQL","MySQL"];
 const grow = ["WordPress","Elementor","WPBakery","WooCommerce","Shopify"];
 const tools = ["Git"];
 const ai = ["Claude","OpenAI Codex","Google Antigravity","Google Flow"];
-const brands = ["Promise Stores","Promise Gulf","Nest Gulf","JP Jacobs International University","Oxford Engineering University","IP Technics","Nest Info Technology","Nurkemia","Drum Bitumen","Bituroll","OrbisAsset","NexDoc","Klenplus"];
+const brands = ["IP Technics","Promise Gulf","Promise Stores","Nest Gulf","Nest Info Technologies","JP Jacobs International University","Oxford Engineering University","Bituroll","Drum Bitumen","Nurkemia","OrbisAsset","NexDoc","Klenplus"];
 
 /* ---------- render ---------- */
 const $ = s => document.querySelector(s);
@@ -688,7 +698,7 @@ $('#plist').innerHTML = projects.map((p,i)=>`
     <div>
       <div class="meta">${String(i+1).padStart(2,'0')} <i>/</i> ${p.meta}${p.year ? ` <i>/</i> ${p.year}` : ''}</div>
       <h3${p.t.length > 30 ? ' class="long"' : ''}>${p.t}</h3>
-      <dl><dt>Role</dt><dd>${p.role}</dd>${p.stack ? `<dt>Stack</dt><dd>${p.stack}</dd>` : ''}</dl>
+      <dl><dt>Role</dt><dd>${p.role}</dd>${p.stack ? `<dt>Stack</dt><dd>${p.stack}</dd>` : ''}${p.url ? `<dt>Live</dt><dd><a class="live-link" href="${p.url}" target="_blank" rel="noopener">${p.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')} ↗</a></dd>` : ''}</dl>
     </div>
   </article></div>`).join('');
 
@@ -716,7 +726,7 @@ function closeViewer(){
     setTimeout(done, 260);
   } else done();
 }
-$('#plist').addEventListener('click', e => { const c = e.target.closest('.pcard[data-view]'); if (c) openViewer(+c.dataset.i); });
+$('#plist').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.pcard[data-view]'); if (c) openViewer(+c.dataset.i); });
 $('#plist').addEventListener('keydown', e => { const c = e.target.closest('.pcard[data-view]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openViewer(+c.dataset.i); } });
 $('#vwClose').onclick = closeViewer;
 viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
