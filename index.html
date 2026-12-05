@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vishnupriya S — Full Stack Developer | Node.js, Express.js & JavaScript</title>
+<title>Vishnupriya S – Full Stack Developer in Dubai | React, Next.js, Node.js, WordPress</title>
 <meta name="description" content="Portfolio of Vishnupriya S — Full Stack Developer in Dubai with an MSc in Computer Science and 4+ years building web and mobile apps with JavaScript, Node.js, Express.js, React, Next.js, React Native, PostgreSQL and MySQL." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,6 +96,10 @@
   .hero.go .hero-copy p:nth-child(2){transition-delay:.25s}
   .hero.go .hero-copy p:nth-child(3){transition-delay:.5s}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .hero-stats{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:30px;color:var(--muted);font-size:15px}
+  .pcard h3.long{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1.1}
+  .pcard .art b.long{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1}
+  .hero-stats b{display:block;font-size:28px;font-weight:900;letter-spacing:-.03em;color:var(--text);line-height:1.1}
   .explore{margin-top:56px;display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.24em;font-weight:600;color:var(--muted)}
   .explore span{display:inline-block;animation:bob 1.8s ease-in-out infinite;color:var(--orange)}
   @keyframes bob{50%{transform:translateY(5px)}}
@@ -414,21 +418,25 @@
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="wrap">
-    <span class="avail"><span class="live"></span><b>Available for work</b> · UAE · <span id="clock">--:--</span></span>
+    <span class="avail"><span class="live"></span><b>Available for work</b> · Dubai, UAE · <span id="clock">--:--</span></span>
     <p class="eyebrow" style="margin-top:28px"><span class="roles"><span class="role" id="role">Full Stack Developer</span></span><span class="caret"></span></p>
     <h1>
       <span class="hey outline">Hey, I'm</span>
       <span class="name" id="heroName" aria-label="Vishnupriya."></span>
     </h1>
     <div class="hero-copy">
-      <p>I build <em>web and mobile applications</em> end to end — from database design and REST APIs to the screens people use.</p>
-      <p>MSc in Computer Science and 4+ years of experience with JavaScript, Node.js, Express.js, React, Next.js, React Native, PostgreSQL and MySQL.</p>
-      <p>Based in Dubai, UAE. I also build WordPress and Shopify websites.</p>
+      <p>I build <em>web and mobile applications</em> end to end: from database design and REST APIs to the screens people use.</p>
+      <p>MSc in Computer Science with 4+ years of experience in JavaScript, Node.js, Express.js, React, Next.js, React Native, PostgreSQL and MySQL. I also build fast, easy-to-manage WordPress and Shopify websites. Based in Dubai, UAE.</p>
     </div>
     <div class="hero-ctas">
       <a href="#projects" class="btn btn-o">See my work →</a>
       <a href="#contact" class="btn btn-g">Get in touch</a>
     </div>
+    <ul class="hero-stats">
+      <li><b>4+</b>years of experience</li>
+      <li><b>10+</b>live websites &amp; web apps</li>
+      <li><b>Dubai</b>UAE-based</li>
+    </ul>
     <a href="#trusted" class="explore">EXPLORE <span>↓</span></a>
   </div>
 </section>
@@ -437,17 +445,10 @@
 <section class="trusted" id="trusted">
   <div class="wrap reveal">
     <p class="eyebrow">Projects &amp; brands</p>
-    <p>Websites, stores and platforms for retail, education, industrial and service brands — with teams at <em>IP Technics</em> and <em>Nest Info Technology</em>, and for clients like <em>Promise Stores</em>, <em>Promise Gulf</em>, <em>Nest Gulf</em> and <em>JP Jacobs International University</em>.</p>
-    <div class="brand-links">
-      <span>Promise Stores</span>
-      <span>Promise Gulf</span>
-      <span>Nest Gulf</span>
-      <span>JP Jacobs International University</span>
-      <span>IP Technics</span>
-      <span>Nest Info Technology</span>
-    </div>
+    <p>Websites, online stores and web applications for retail, education, manufacturing and service brands. I worked on them with teams at <em>IP Technics</em> and <em>Nest Info Technology</em>, and in my current role at <em>Nuroil Trading FZE</em>.</p>
+    <div class="brand-links" id="brandList"></div>
   </div>
-  <div class="marquee"><div class="track" id="marquee"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 </section>
 
 <!-- ============ ABOUT ============ -->
@@ -457,17 +458,21 @@
       <p class="eyebrow">About me</p>
       <h2 class="big" style="margin-top:18px">I'm<br><span style="white-space:nowrap">Vishnupriya<span class="dot">.</span></span><span class="serif-big">Full Stack<br>Developer.</span></h2>
       <div class="copy">
-        <p>I'm a <em>Full Stack Developer</em> with an <em>MSc in Computer Science</em> and 4+ years of experience, currently at Nuroil Trading FZE in Dubai.</p>
+        <p>I have an <em>MSc in Computer Science</em> and <em>4+ years</em> of experience. I currently work at Nuroil Trading FZE in Dubai.</p>
         <p>I build end-to-end applications with JavaScript, Node.js, Express.js, REST APIs, React, Next.js, React Native, PostgreSQL and MySQL, and websites with WordPress and Shopify.</p>
-        <p>I like to understand what the client needs, then design, code, integrate and debug until it works. I use Git every day, work well with clients and teams, and keep learning new technologies, including AI tools like Claude and OpenAI Codex.</p>
+        <p>I start by understanding what the client needs. Then I design, code, integrate and debug until it works. I use Git every day, work well with clients and teams, and keep learning, including AI tools such as Claude and OpenAI Codex that I use to speed up development.</p>
       </div>
       <a href="#resume" class="btn btn-g">View résumé →</a>
     </div>
     <div class="side reveal">
-      <h4>Tech I work with</h4>
+      <h4>Languages &amp; frameworks</h4>
       <div class="pills" id="techPills"></div>
+      <h4>Backend &amp; databases</h4>
+      <div class="pills" id="backPills"></div>
       <h4>CMS &amp; e-commerce</h4>
       <div class="pills" id="growPills"></div>
+      <h4>Tools</h4>
+      <div class="pills" id="toolPills"></div>
       <h4>AI-assisted development</h4>
       <div class="pills" id="aiPills"></div>
       <h4>Experience</h4>
@@ -516,12 +521,13 @@
     <div class="reveal">
       <p class="eyebrow">How it works</p>
       <h2 class="big" style="margin-top:18px">Process<span class="dot">.</span></h2>
+      <p class="lead">Timings are for a typical project. I confirm yours after the brief.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><div class="w">Day 1</div><h4><span>01</span>Brief</h4><p>We go through goals, users and the requirement doc. You get a clear module list and plan.</p></div>
-      <div class="step"><div class="w">Week 1</div><h4><span>02</span>Model</h4><p>Database schema, user roles and screen flows — agreed before a line of UI is built.</p></div>
-      <div class="step"><div class="w">Weeks 2–5</div><h4><span>03</span>Build</h4><p>API, front end and forms, shipped module by module with a demo every week.</p></div>
-      <div class="step"><div class="w">Week 6</div><h4><span>04</span>Ship</h4><p>Deploy, on-page SEO, handover docs and two weeks of fixes.</p></div>
+      <div class="step"><div class="w">Day 1</div><h4><span>01</span>Brief</h4><p>We go through goals, users and requirements. You get a clear module list and plan.</p></div>
+      <div class="step"><div class="w">Week 1</div><h4><span>02</span>Model</h4><p>Database design, user roles and screen flows, agreed before any UI is built.</p></div>
+      <div class="step"><div class="w">Weeks 2–5</div><h4><span>03</span>Build</h4><p>API, front end and forms, delivered module by module with a demo each week.</p></div>
+      <div class="step"><div class="w">Week 6</div><h4><span>04</span>Ship</h4><p>Deployment, on-page SEO, handover notes and two weeks of fixes.</p></div>
     </div>
   </div>
 </section>
@@ -534,10 +540,10 @@
         <p class="eyebrow">Experience &amp; education</p>
         <h2 class="big" style="margin-top:18px">Résumé<span class="dot">.</span></h2>
       </div>
-      <a href="#contact" class="btn btn-g">Request full résumé →</a>
+      <a href="assets/Vishnupriya_S_Resume.pdf" class="btn btn-g" download>Download résumé ↓</a>
     </div>
     <div class="tl">
-      <div class="tl-row reveal"><div class="when">Full Stack Developer<small>2024 – Present</small></div><div><b>Nuroil Trading FZE · Dubai</b><p>Built web and mobile apps with Next.js, React and React Native, and REST APIs with Node.js and Express. Designed PostgreSQL databases and handled API integration and data sync. Built WordPress (Elementor) and Shopify sites, and improved speed, mobile layouts and cross-browser support.</p></div></div>
+      <div class="tl-row reveal"><div class="when">Full Stack Developer<small>2024 – Present</small></div><div><b>Nuroil Trading FZE · Dubai</b><p>Build web and mobile applications with Next.js, React and React Native, and REST APIs with Node.js and Express. Design PostgreSQL databases, handle API integration and data synchronisation. Build WordPress (Elementor) and Shopify websites and improve speed, mobile layouts and cross-browser support.</p></div></div>
       <div class="tl-row reveal"><div class="when">WordPress Developer<small>2023 – 2024</small></div><div><b>IP Technics</b><p>Built websites with WordPress and Elementor, designed responsive layouts in HTML and CSS, worked with clients on requirements, and fixed plugin and theme issues.</p></div></div>
       <div class="tl-row reveal"><div class="when">WordPress Developer<small>2022 – 2023</small></div><div><b>Nest Info Technology</b><p>Built responsive, SEO-friendly WordPress sites with Elementor and WPBakery, managed content updates and maintenance, and improved loading speed.</p></div></div>
       <div class="tl-row reveal"><div class="when">Trainer<small>2018 – 2019</small></div><div><b>Techpoint Learning Academy</b><p>Taught MS Office (Word, Excel, PowerPoint) and programming fundamentals in structured technical sessions.</p></div></div>
@@ -545,10 +551,10 @@
     <p class="tl-h">Education &amp; certificates</p>
     <div class="tl" style="margin-top:20px">
       <div class="tl-row reveal"><div class="when">Degree<small>2019 – 2021</small></div><div><b>MSc Computer Science</b><p>Kannur University.</p></div></div>
-      <div class="tl-row reveal"><div class="when">Degree<small>2013 – 2016</small></div><div><b>Bachelor of Computer Application (BCA)</b></div></div>
-      <div class="tl-row reveal"><div class="when">Certificate<small>2025</small></div><div><b>Digital Marketing Training · UAE</b><p>SEO, SEM, social media marketing, email campaigns and affiliate marketing.</p></div></div>
+      <div class="tl-row reveal"><div class="when">Degree<small>2013 – 2016</small></div><div><b>Bachelor of Computer Applications (BCA)</b></div></div>
+      <div class="tl-row reveal"><div class="when">Certificate<small>2025</small></div><div><b>Digital Marketing Training Certificate · UAE</b><p>SEO, SEM, social media marketing, email campaigns and affiliate marketing.</p></div></div>
       <div class="tl-row reveal"><div class="when">Internship<small>2024</small></div><div><b>Python Beat Education</b></div></div>
-      <div class="tl-row reveal"><div class="when">Certificate<small>2017</small></div><div><b>Data Entry</b><p>MS Word, MS Excel and MS PowerPoint.</p></div></div>
+      <div class="tl-row reveal"><div class="when">Certificate<small>2017</small></div><div><b>Data Entry Certification</b><p>MS Word, Excel and PowerPoint.</p></div></div>
       <div class="tl-row reveal"><div class="when">Languages</div><div><b>English · Malayalam · Hindi</b></div></div>
     </div>
   </div>
@@ -562,12 +568,12 @@
       <h2 class="big" style="margin-top:18px">FAQ<span class="dot">.</span></h2>
     </div>
     <div class="faq reveal">
-      <details><summary>How long does a typical project take?<i>+</i></summary><p>A business website usually takes 1–3 weeks. A custom dashboard or SaaS module takes around 4–6 weeks, shipped in stages with a demo every week.</p></details>
-      <details><summary>Do you work with clients outside the UAE?<i>+</i></summary><p>Yes. I work remotely with clients anywhere, and keep briefs, check-ins and handovers simple and written down.</p></details>
-      <details><summary>Can you redesign or fix an existing website?<i>+</i></summary><p>Yes. I can audit your current WordPress or React site, clean up the code, speed it up and improve its on-page SEO without losing what already ranks.</p></details>
-      <details><summary>Do you build online stores?<i>+</i></summary><p>Yes. I set up and customise Shopify stores and WooCommerce shops on WordPress, including themes, products, payments and basic SEO.</p></details>
-      <details><summary>Can you build a mobile app too?<i>+</i></summary><p>Yes. I build mobile and web apps with React Native and React, connected to a Node.js API and a PostgreSQL or MySQL database.</p></details>
-      <details><summary>What do you need from me to begin?<i>+</i></summary><p>A short brief: your goals, who will use it, any reference sites, and existing content or documents. We take it from there.</p></details>
+      <details><summary>How long does a typical project take?<i>+</i></summary><p>A small website usually takes 2–3 weeks. A web application with a database and logins usually takes 4–8 weeks, depending on the number of modules. I give a fixed timeline after the brief.</p></details>
+      <details><summary>Do you work with clients outside the UAE?<i>+</i></summary><p>Yes. I am based in Dubai, and I can work remotely with clients in other countries and time zones.</p></details>
+      <details><summary>Can you redesign or fix an existing website?<i>+</i></summary><p>Yes. I fix slow pages, broken layouts, plugin and theme errors, and mobile and cross-browser problems, and I can redesign sections or the whole site.</p></details>
+      <details><summary>Do you build online stores?<i>+</i></summary><p>Yes, with WooCommerce on WordPress or with Shopify, including product pages, cart, checkout set-up and theme customisation.</p></details>
+      <details><summary>Can you build a mobile app too?<i>+</i></summary><p>Yes. I build mobile apps with React Native, with a Node.js and Express backend and a PostgreSQL or MySQL database.</p></details>
+      <details><summary>What do you need from me to begin?<i>+</i></summary><p>A short description of what you want, who will use it, any existing website or brand files, and examples you like. I take it from there in the brief.</p></details>
     </div>
   </div>
 </section>
@@ -584,11 +590,10 @@
       <label>Reason
         <select name="reason">
           <option>Web app / dashboard</option>
-          <option>Business website</option>
-          <option>Backend / API</option>
-          <option>E-commerce store</option>
+          <option>Website</option>
+          <option>Online store</option>
           <option>Mobile app</option>
-          <option>Something else</option>
+          <option>Other</option>
         </select>
       </label>
       <label>Message<textarea name="msg" placeholder="Tell me about your project"></textarea></label>
@@ -597,12 +602,10 @@
     </form>
     <div class="say reveal">
       <h2>Let's build<br><span class="serif">something</span><br>great<span style="color:var(--orange)">.</span></h2>
-      <p>Got a project in mind? Drop your details and I'll reply within a day with next steps.</p>
+      <p>Got a project in mind? Send me your details and I will reply within a day with next steps.</p>
       <div class="links">
         <a href="#" id="mailLink">vishnupriyaashish9624@gmail.com</a><span>•</span>
-        <a href="#" target="_blank" rel="noopener">LinkedIn</a><span>•</span>
-        <a href="#" target="_blank" rel="noopener">GitHub</a><span>•</span>
-        <a href="#" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/vishnupriya-s-92b268281" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </div>
@@ -616,7 +619,7 @@
       <p class="eyebrow">Full Stack Developer · Dubai, UAE</p>
       <ul>
         <li><a href="#projects">Projects</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li>
-        <li><a href="#" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="#" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/vishnupriya-s-92b268281" target="_blank" rel="noopener">LinkedIn ↗</a></li>
       </ul>
     </div>
     <div class="ft-name">Vishnupriya</div>
@@ -633,46 +636,43 @@ const EMAIL = "vishnupriyaashish9624@gmail.com";
 
 /* ---------- data ---------- */
 const projects = [
-  { t:"OrbisAsset", cat:"app", meta:"SaaS · Multi-tenant", year:"2026", img:"assets/orbis-asset.png", color:"#7a1530",
-    desc:"An enterprise platform that tracks every company asset — equipment, vehicles, premises, telecom — across companies and branches, with configurable forms and live dashboards.",
-    role:"Full-stack development", stack:"React · Node.js · Express · MySQL", res:"10+ modules shipped" },
-  { t:"Real-estate landing", cat:"site", meta:"Web · Landing page", year:"2025", img:"assets/projects/landing.jpg", tall:true, color:"#1d3b6e",
-    desc:"A property-investment landing page with hero slider, listings, stats and lead form — built to turn visitors into enquiries.",
-    role:"Design & build", stack:"WordPress · Elementor · CSS", res:"Lead-gen ready" },
-  { t:"NexDoc", cat:"app", meta:"Web app · Archival ledger", year:"2026", color:"#2f3b2c",
-    desc:"A document archival ledger that keeps company records searchable, versioned and in one place.",
-    role:"Design & full-stack", stack:"React · Vite · Node.js · SQL", res:"Full-stack build" },
-  { t:"Bituroll", cat:"site", meta:"Web · Manufacturer site", year:"2025", img:"assets/projects/bituroll.jpg", tall:true, color:"#3a2a0a",
-    desc:"Website for a UAE bitumen waterproofing manufacturer — product range, quote request form, company stats, news and application showcase.",
-    role:"Web design & build", stack:"WordPress · Elementor · Forms", res:"Lead-gen quote form" },
-  { t:"Drum Bitumen", cat:"seo", meta:"Web · SEO", year:"2025", img:"assets/projects/drumbitumen.jpg", tall:true, color:"#2a1f17",
-    desc:"Website and full SEO content plan for a bitumen supplier — product pages, on-page optimisation and keyword mapping.",
-    role:"Web build & SEO", stack:"WordPress · On-page SEO · Content", res:"Complete SEO content" },
-  { t:"Nurkemia", cat:"seo", meta:"Web · Keywords", year:"2025", img:"assets/projects/nurchemia.jpg", tall:true, color:"#0f5c55",
-    desc:"Corporate site for a chemical trading company, with keyword research to target the right buyers.",
-    role:"Web build & keyword research", stack:"WordPress · Keyword Planner", res:"Keyword map delivered" },
-  { t:"Klenplus", cat:"site", meta:"Web · Business site", year:"2025", color:"#2c5bb6",
-    desc:"A clean, fast business website for a cleaning-products brand, tuned for mobile visitors.",
-    role:"Web development", stack:"WordPress · PHP · CSS", res:"Launched" },
-  { t:"Roofing services", cat:"site", meta:"Web · Theme customisation", year:"2025", color:"#a8401b",
-    desc:"A services website built on a customised roofing theme with a child theme for safe updates.",
-    role:"Theme customisation", stack:"WordPress · Child theme · PHP", res:"Launched" },
+  { t:"OrbisAsset", cat:"app", meta:"Web app · Multi-tenant", year:"2026", img:"assets/orbis-asset.png", color:"#7a1530",
+    role:"Full-stack development", stack:"React · Node.js · Express · MySQL" },
+  { t:"NexDoc", cat:"app", meta:"Web app · Document archive", year:"2026", color:"#2f3b2c",
+    role:"Design & full-stack", stack:"React · Vite · Node.js · SQL" },
+  { t:"Klenplus", cat:"site", meta:"Business website", year:"2025", color:"#2c5bb6",
+    role:"Web development", stack:"WordPress · PHP · CSS" },
+  { t:"Bituroll", cat:"site", meta:"Manufacturer website", year:"2025", img:"assets/projects/bituroll.jpg", tall:true, color:"#3a2a0a",
+    role:"Web design & build", stack:"WordPress · Elementor · Forms" },
+  { t:"Drum Bitumen", cat:"seo", meta:"Website & SEO", year:"2025", img:"assets/projects/drumbitumen.jpg", tall:true, color:"#2a1f17",
+    role:"Web build & SEO content", stack:"WordPress · On-page SEO" },
+  { t:"Nurkemia", cat:"seo", meta:"Corporate website & keywords", year:"2025", img:"assets/projects/nurchemia.jpg", tall:true, color:"#0f5c55",
+    role:"Web build & keyword research", stack:"WordPress · Keyword Planner" },
+  { t:"Promise Stores", cat:"site", meta:"Online store", color:"#6b2a5c",
+    role:"Web development" },
+  { t:"Promise Gulf, Nest Gulf, JP Jacobs University & Oxford Engineering University", cat:"site", meta:"Company & education websites", color:"#1d3b6e",
+    role:"WordPress build", stack:"WordPress" },
 ];
 const services = [
-  { t:"Full stack apps", d:"I build web and mobile apps end to end with <em>Node.js</em>, Express.js, React, Next.js and React Native.", f:"Requirements, UI, API and database — one developer, one codebase.", tags:["Node.js","Express.js","React","Next.js","React Native"] },
-  { t:"Backend & APIs", d:"I design <em>REST APIs</em> and databases that are fast, reliable and easy to extend.", f:"PostgreSQL & MySQL design, API integration, data synchronisation.", tags:["REST APIs","PostgreSQL","MySQL","Express.js"] },
-  { t:"Websites & e-commerce", d:"I build WordPress and Shopify sites that load <em>fast</em> and are easy for your team to edit.", f:"Elementor, WPBakery, WooCommerce, Shopify, theme & plugin customisation.", tags:["WordPress","WooCommerce","Shopify","Elementor"] },
-  { t:"Debugging & performance", d:"I find and <em>fix</em> what's slow or broken, across browsers, devices and plugins.", f:"Troubleshooting, speed optimisation, cross-browser and mobile fixes.", tags:["Debugging","Performance","Responsive","Git"] },
+  { t:"Full stack web & mobile apps", d:"I build apps end to end with <em>Node.js</em>, Express.js, React, Next.js and React Native.", f:"Requirements, screens, API and database in one codebase.", tags:["Node.js","Express.js","React","Next.js","React Native"] },
+  { t:"Backend & APIs", d:"I design <em>REST APIs</em> and PostgreSQL / MySQL databases that are reliable and easy to extend.", f:"API integration and data synchronisation.", tags:["REST APIs","PostgreSQL","MySQL","Express.js"] },
+  { t:"Websites & online stores", d:"WordPress and Shopify sites that load <em>fast</em> and are easy for your team to edit.", f:"Elementor, WPBakery, WooCommerce, theme and plugin customisation.", tags:["WordPress","WooCommerce","Shopify","Elementor"] },
+  { t:"Fixes, speed & SEO", d:"I find and <em>fix</em> what is slow or broken across browsers, devices and plugins, and apply on-page SEO.", f:"Meta titles, descriptions, content structure, page speed.", tags:["Debugging","Performance","On-page SEO","Responsive"] },
 ];
-const tech = ["JavaScript","Node.js","Express.js","REST APIs","React","Next.js","React Native","PostgreSQL","MySQL","HTML5","CSS3","Bootstrap","Python","Git"];
+const tech = ["JavaScript","Node.js","Express.js","React","Next.js","React Native","HTML5","CSS3","Bootstrap"];
+const back = ["REST APIs","PostgreSQL","MySQL"];
 const grow = ["WordPress","Elementor","WPBakery","WooCommerce","Shopify"];
+const tools = ["Git"];
 const ai = ["Claude","OpenAI Codex","Google Antigravity","Google Flow"];
-const brands = ["Promise Stores","IP Technics","Promise Gulf","Nest Info Technology","Nest Gulf","JP Jacobs University","OrbisAsset","Bituroll","Drum Bitumen","Nurkemia","NexDoc","Klenplus"];
+const brands = ["Promise Stores","Promise Gulf","Nest Gulf","JP Jacobs International University","Oxford Engineering University","IP Technics","Nest Info Technology","Nurkemia","Drum Bitumen","Bituroll","OrbisAsset","NexDoc","Klenplus"];
 
 /* ---------- render ---------- */
 const $ = s => document.querySelector(s);
 $('#techPills').innerHTML = tech.map(x=>`<span class="pill">${x}</span>`).join('');
 $('#growPills').innerHTML = grow.map(x=>`<span class="pill">${x}</span>`).join('');
+$('#backPills').innerHTML = back.map(x=>`<span class="pill">${x}</span>`).join('');
+$('#toolPills').innerHTML = tools.map(x=>`<span class="pill">${x}</span>`).join('');
+$('#brandList').innerHTML = brands.map(b=>`<span>${b}</span>`).join('');
 $('#aiPills').innerHTML = ai.map(x=>`<span class="pill">${x}</span>`).join('');
 $('#marquee').innerHTML = [...brands, ...brands].map(b=>`<span>${b}</span>`).join('');
 $('#svcList').innerHTML = services.map((s,i)=>`
@@ -683,12 +683,11 @@ $('#svcList').innerHTML = services.map((s,i)=>`
 $('#plist').innerHTML = projects.map((p,i)=>`
   <div class="pwrap"><article class="pcard reveal" data-cat="${p.cat}" data-i="${i}"${p.img ? ` data-view="1" tabindex="0" role="button" aria-label="View ${p.t} full screenshot"` : ''}>
     <div class="shot">${p.img ? `<img src="${p.img}" alt="${p.t} website screenshot" loading="lazy"${p.tall ? ' class="tall"' : ''}>${p.tall ? '<span class="hint">Hover to scroll ↓</span>' : ''}`
-      : `<div class="art" style="background:linear-gradient(150deg,${p.color},#050b10)"><small>${p.meta}</small><b>${p.t}</b><small>${p.year}</small></div>`}</div>
+      : `<div class="art" style="background:linear-gradient(150deg,${p.color},#050b10)"><small>${p.meta}</small><b${p.t.length > 30 ? ' class="long"' : ''}>${p.t}</b><small>${p.year || ''}</small></div>`}</div>
     <div>
-      <div class="meta">${String(i+1).padStart(2,'0')} <i>/</i> ${p.meta} <i>/</i> ${p.year}</div>
-      <h3>${p.t}</h3>
-      <p>${p.desc}</p>
-      <dl><dt>Role</dt><dd>${p.role}</dd><dt>Stack</dt><dd>${p.stack}</dd><dt>Result</dt><dd class="res">${p.res}</dd></dl>
+      <div class="meta">${String(i+1).padStart(2,'0')} <i>/</i> ${p.meta}${p.year ? ` <i>/</i> ${p.year}` : ''}</div>
+      <h3${p.t.length > 30 ? ' class="long"' : ''}>${p.t}</h3>
+      <dl><dt>Role</dt><dd>${p.role}</dd>${p.stack ? `<dt>Stack</dt><dd>${p.stack}</dd>` : ''}</dl>
     </div>
   </article></div>`).join('');
 
@@ -697,7 +696,7 @@ const viewer = $('#viewer'), vwPanel = viewer.querySelector('.vw-panel');
 let vwLastFocus = null;
 function openViewer(i){
   const p = projects[i]; if (!p || !p.img) return;
-  $('#vwTitle').textContent = p.t; $('#vwMeta').textContent = `${p.meta} · ${p.year}`;
+  $('#vwTitle').textContent = p.t; $('#vwMeta').textContent = p.year ? `${p.meta} · ${p.year}` : p.meta;
   $('#vwImg').src = p.img; $('#vwImg').alt = `${p.t} full website screenshot`;
   const link = $('#vwLink'); link.hidden = !p.url; if (p.url) link.href = p.url;
   vwLastFocus = document.activeElement;
@@ -949,9 +948,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Rotating job title in the hero
     const roleEl = document.getElementById('role');
-    const roles = ['Full Stack Developer', 'Node.js & Express.js developer', 'JavaScript developer', 'React & Next.js developer'];
+    const roles = ['Full Stack Developer'];
     let ri = 0;
-    onIntro(() => setInterval(() => {
+    if (roles.length > 1) onIntro(() => setInterval(() => {
       animate(roleEl, { y: ['0%', '-110%'], opacity: [1, 0] }, { duration: .35, ease: [.76, 0, .24, 1] });
       setTimeout(() => {
         ri = (ri + 1) % roles.length; roleEl.textContent = roles[ri];
