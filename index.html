@@ -587,24 +587,6 @@
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section id="faq">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">Questions</p>
-      <h2 class="big" style="margin-top:18px">FAQ<span class="dot">.</span></h2>
-    </div>
-    <div class="faq reveal">
-      <details><summary>How long does a typical project take?<i>+</i></summary><p>A small website usually takes 2–3 weeks. A web application with a database and logins usually takes 4–8 weeks, depending on the number of modules. I give a fixed timeline after the brief.</p></details>
-      <details><summary>Do you work with clients outside the UAE?<i>+</i></summary><p>Yes. I am based in Dubai, and I can work remotely with clients in other countries and time zones.</p></details>
-      <details><summary>Can you redesign or fix an existing website?<i>+</i></summary><p>Yes. I fix slow pages, broken layouts, plugin and theme errors, and mobile and cross-browser problems, and I can redesign sections or the whole site.</p></details>
-      <details><summary>Do you build online stores?<i>+</i></summary><p>Yes, with WooCommerce on WordPress or with Shopify, including product pages, cart, checkout set-up and theme customisation.</p></details>
-      <details><summary>Can you build a mobile app too?<i>+</i></summary><p>Yes. I build mobile apps with React Native, with a Node.js and Express backend and a PostgreSQL or MySQL database.</p></details>
-      <details><summary>What do you need from me to begin?<i>+</i></summary><p>A short description of what you want, who will use it, any existing website or brand files, and examples you like. I take it from there in the brief.</p></details>
-    </div>
-  </div>
-</section>
-
 <!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="wrap contact-grid">
@@ -947,7 +929,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       onEnter: els => gsap.from(els, { x: -50, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out' }) });
 
     // FAQ, form, pills groups
-    gsap.from('.faq details', { y: 30, opacity: 0, stagger: .08, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.faq', start: 'top 88%' } });
     gsap.from('form.cf', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: 'form.cf', start: 'top 88%' } });
     gsap.from('.xp > div', { x: 40, opacity: 0, stagger: .12, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '.xp', start: 'top 90%' } });
 
