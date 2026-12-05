@@ -511,23 +511,6 @@
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
-<section id="process">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">How it works</p>
-      <h2 class="big" style="margin-top:18px">Process<span class="dot">.</span></h2>
-      <p class="lead">Timings are for a typical project. I confirm yours after the brief.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="step"><div class="w">Day 1</div><h4><span>01</span>Brief</h4><p>We go through goals, users and requirements. You get a clear module list and plan.</p></div>
-      <div class="step"><div class="w">Week 1</div><h4><span>02</span>Model</h4><p>Database design, user roles and screen flows, agreed before any UI is built.</p></div>
-      <div class="step"><div class="w">Weeks 2–5</div><h4><span>03</span>Build</h4><p>API, front end and forms, delivered module by module with a demo each week.</p></div>
-      <div class="step"><div class="w">Week 6</div><h4><span>04</span>Ship</h4><p>Deployment, on-page SEO, handover notes and two weeks of fixes.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ RESUME ============ -->
 <section id="resume">
   <div class="wrap">
@@ -913,7 +896,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       onEnter: els => gsap.from(els, { y: 70, opacity: 0, rotateX: -15, stagger: .1, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }) });
 
     // Process: dots pop, steps rise
-    gsap.from('.step', { y: 50, opacity: 0, stagger: .15, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
     // Résumé rows
     ScrollTrigger.batch('.tl-row', { start: 'top 90%', once: true,
