@@ -86,7 +86,7 @@
   .hero{min-height:100svh;display:flex;align-items:center;padding-top:140px}
   .hero h1{margin:18px 0 34px}
   .hero h1 .hey{display:block;font-size:clamp(64px,11vw,160px);line-height:.85;letter-spacing:-.02em}
-  .hero h1 .name{display:block;white-space:nowrap;font-weight:900;font-size:clamp(44px,13vw,190px);line-height:.9;letter-spacing:-.06em;margin-top:-.08em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
+  .hero h1 .name{display:block;white-space:nowrap;font-weight:900;font-size:clamp(40px,11vw,168px);line-height:.9;letter-spacing:-.06em;margin-top:-.08em;text-shadow:0 10px 60px rgba(0,0,0,.6)}
   .hero h1 .name .dot{color:var(--orange)}
   .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(40%);transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
   .hero.go h1 .ch{opacity:1;transform:none}
@@ -173,7 +173,14 @@
   @media (min-width:961px) and (min-height:700px){
     .plist.stack{display:block}
     .plist.stack .pwrap{position:sticky;top:calc(96px + var(--si,0) * 16px);margin-bottom:40px;transform-origin:50% 0;will-change:transform,filter}
-    .plist.stack .pwrap:last-child{margin-bottom:0}
+  .plist.stack .pwrap:last-child{margin-bottom:0}
+  #resume .tl{position:relative}
+  #resume .tl .tl-line{position:absolute;left:-18px;top:0;bottom:0;width:2px;background:linear-gradient(var(--orange),var(--orange-2));transform-origin:50% 0;
+    box-shadow:0 0 12px var(--orange);border-radius:2px;pointer-events:none}
+  @media (max-width:700px){#resume .tl .tl-line{left:-10px}}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  .lenis.lenis-stopped{overflow:hidden}
     .plist.stack .pcard{background:linear-gradient(160deg,#0d1b25,#060d13);backdrop-filter:none;box-shadow:0 -24px 60px -24px rgba(0,0,0,.9)}
   }
 
@@ -276,7 +283,7 @@
   .ft-top ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap}
   .ft-top a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted)}
   .ft-top a:hover{color:var(--orange)}
-  .ft-name{font-weight:900;letter-spacing:-.07em;line-height:.8;font-size:clamp(36px,13.5vw,176px);margin:50px 0 30px;background:linear-gradient(180deg,#eaf5fb 20%,rgba(56,189,248,.35));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+  .ft-name{font-weight:900;letter-spacing:-.07em;line-height:1;padding:0 .04em .14em 0;font-size:clamp(36px,13.5vw,176px);margin:40px 0 14px;background:linear-gradient(180deg,#eaf5fb 20%,rgba(56,189,248,.35));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
   .ft-base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 
   /* ---------- reveal ---------- */
@@ -442,7 +449,7 @@
       <div><span class="vw-meta" id="vwMeta"></span><b id="vwTitle"></b></div>
       <div class="vw-actions"><a id="vwLink" class="btn btn-g" target="_blank" rel="noopener" hidden>Visit site ↗</a><button class="vw-x" id="vwClose" aria-label="Close screenshot">✕</button></div>
     </div>
-    <div class="vw-scroll" id="vwScroll"><img id="vwImg" alt=""></div>
+    <div class="vw-scroll" id="vwScroll" data-lenis-prevent><img id="vwImg" alt=""></div>
   </div>
 </div>
 
@@ -461,7 +468,7 @@
     <button class="burger" id="burger" aria-label="Open menu"><i></i></button>
   </div>
 </header>
-<div class="mnav" id="mnav">
+<div class="mnav" id="mnav" data-lenis-prevent>
   <button id="mclose">CLOSE ✕</button>
   <a href="#projects">Projects</a><a href="#about">About</a><a href="#services">Services</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
 </div>
@@ -474,7 +481,7 @@
     <p class="eyebrow" style="margin-top:28px"><span class="roles"><span class="role" id="role">Full Stack Developer</span></span><span class="caret"></span></p>
     <h1>
       <span class="hey outline">Hey, I'm</span>
-      <span class="name" id="heroName" aria-label="Vishnupriya."></span>
+      <span class="name" id="heroName" aria-label="Vishnupriya S."></span>
     </h1>
     <div class="hero-copy">
       <p>I turn ideas into <em>fast, reliable websites and applications</em>. From the database and API to the screens your users love, I build it end to end.</p>
@@ -639,6 +646,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
 <script>
 /* ---------- config: edit these ---------- */
@@ -716,7 +724,7 @@ function openViewer(i){
   $('#vwImg').src = p.img; $('#vwImg').alt = `${p.t} full website screenshot`;
   const link = $('#vwLink'); link.hidden = !p.url; if (p.url) link.href = p.url;
   vwLastFocus = document.activeElement;
-  viewer.hidden = false; document.body.style.overflow = 'hidden'; $('#vwScroll').scrollTop = 0; $('#vwClose').focus();
+  viewer.hidden = false; document.body.style.overflow = 'hidden'; window.__lenis && window.__lenis.stop(); $('#vwScroll').scrollTop = 0; $('#vwClose').focus();
   if (window.Motion) {
     Motion.animate(viewer, { opacity: [0, 1] }, { duration: .25 });
     Motion.animate(vwPanel, { opacity: [0, 1], scale: [.88, 1], y: [60, 0] }, { type: 'spring', stiffness: 260, damping: 24 });
@@ -724,7 +732,7 @@ function openViewer(i){
 }
 function closeViewer(){
   if (viewer.hidden) return;
-  const done = () => { viewer.hidden = true; document.body.style.overflow = ''; vwLastFocus && vwLastFocus.focus && vwLastFocus.focus(); };
+  const done = () => { viewer.hidden = true; document.body.style.overflow = ''; window.__lenis && window.__lenis.start(); vwLastFocus && vwLastFocus.focus && vwLastFocus.focus(); };
   if (window.Motion) {
     Motion.animate(vwPanel, { opacity: 0, scale: .94, y: 30 }, { duration: .22 });
     Motion.animate(viewer, { opacity: 0 }, { duration: .25 });
@@ -739,8 +747,8 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeViewer(); });
 
 /* hero name, letter by letter */
 const hn = $('#heroName');
-[..."Vishnupriya"].forEach((c,i)=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=c; s.style.transitionDelay=(150+i*45)+'ms'; hn.appendChild(s); });
-const dot=document.createElement('span'); dot.className='ch dot'; dot.textContent='.'; dot.style.transitionDelay=(150+11*45)+'ms'; hn.appendChild(dot);
+[..."Vishnupriya S"].forEach((c,i)=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=c; s.style.transitionDelay=(150+i*45)+'ms'; hn.appendChild(s); });
+const dot=document.createElement('span'); dot.className='ch dot'; dot.textContent='.'; dot.style.transitionDelay=(150+13*45)+'ms'; hn.appendChild(dot);
 requestAnimationFrame(()=> setTimeout(()=> $('#hero').classList.add('go'), 60));
 
 /* filters */
@@ -945,6 +953,60 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Footer name rises with scroll
     gsap.from('.ft-name', { yPercent: 60, opacity: .1, letterSpacing: '0.02em', ease: 'none',
       scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+    /* ----- parallax & extra scroll motion ----- */
+    // Background layers move at different speeds over the whole page (depth)
+    const page = { start: 0, end: 'max', scrub: 1.2 };
+    gsap.set('.stage .portrait', { xPercent: -50, yPercent: -50, x: 0, y: 0 });
+    gsap.to('.stage .portrait', { y: () => -innerHeight * .12, scale: .9, ease: 'none', scrollTrigger: page });
+    gsap.to('.stage .glow', { y: () => innerHeight * .18, scale: 1.25, ease: 'none', scrollTrigger: page });
+    gsap.to('.stage .o1', { y: () => -innerHeight * .55, ease: 'none', scrollTrigger: page });
+    gsap.to('.stage .o2', { y: () => -innerHeight * .9, ease: 'none', scrollTrigger: page });
+    gsap.to('.stage .cube', { y: () => -innerHeight * .7, rotate: 220, ease: 'none', scrollTrigger: page });
+    gsap.to('#stars', { y: () => -innerHeight * .25, ease: 'none', scrollTrigger: page });
+
+    // Hero: name and "Hey, I'm" separate as you scroll (layered parallax)
+    gsap.to('.hero h1 .hey', { xPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#heroName', { xPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Hero stats count up
+    $$('.hero-stats b').forEach(b => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+      const o = { v: 0 };
+      onIntro(() => gsap.to(o, { v: +m[1], duration: 1.6, delay: 1.6, ease: 'power2.out', onUpdate: () => b.textContent = Math.round(o.v) + m[2] }));
+    });
+
+    // Brand chips and skill pills pop in
+    ScrollTrigger.batch('.brand-links span', { start: 'top 92%', once: true,
+      onEnter: els => gsap.from(els, { y: 24, scale: .8, opacity: 0, stagger: .05, duration: .7, ease: 'back.out(2)' }) });
+    ScrollTrigger.batch('.pill', { start: 'top 94%', once: true,
+      onEnter: els => gsap.from(els, { scale: .5, opacity: 0, stagger: .03, duration: .6, ease: 'back.out(2.2)' }) });
+
+    // Project screenshots drift inside their frame (inner parallax)
+    $$('.pcard .shot img:not(.tall)').forEach(img => {
+      gsap.set(img, { scale: 1.12 });
+      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none',
+        scrollTrigger: { trigger: img.closest('.pcard'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // Résumé: a glowing line fills down the timeline as you read
+    $$('#resume .tl').forEach(t => {
+      const line = document.createElement('i'); line.className = 'tl-line'; t.prepend(line);
+      gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none',
+        scrollTrigger: { trigger: t, start: 'top 75%', end: 'bottom 60%', scrub: true } });
+    });
+
+    // Contact heading: words slide apart slightly
+    gsap.from('.say h2 .serif', { xPercent: 20, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'center center', scrub: true } });
+
+    // Smooth (inertia) scrolling so the parallax feels fluid
+    if (window.Lenis && matchMedia('(pointer:fine)').matches) {
+      const lenis = new Lenis({ lerp: .1, anchors: { offset: -80 } });
+      window.__lenis = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
 
     // Cursor glow (desktop only)
     if (matchMedia('(hover:hover)').matches) {
